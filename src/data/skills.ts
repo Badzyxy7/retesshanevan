@@ -29,7 +29,7 @@ export const tools: Tool[] = [
 export type Capability = {
   number: string
   title: string
-  icon: 'code' | 'film'
+  icon: 'code' | 'film' | 'users'
   description: string
   skills: string[]
   tech: string[]
@@ -70,6 +70,7 @@ export const capabilities: Capability[] = [
       'Figma',
       'Canva',
     ],
+    
   },
   {
     number: '02',
@@ -79,5 +80,21 @@ export const capabilities: Capability[] = [
       'I shoot and edit videos, and use them to promote products as an affiliate marketer.',
     skills: ['Affiliate marketing', 'Film making', 'Video editing'],
     tech: ['CapCut', 'Canva'],
+  },
+    {
+    number: '03',
+    title: 'Soft skills',
+    icon: 'users',
+    description:
+      'Building real systems for real users has taught me to plan my time, communicate clearly and solve problems before users find them.',
+    skills: [
+      'Problem-solving',
+      'Teamwork',
+      'Communication',
+      'Time management',
+      'Adaptability',
+      'Digital literacy',
+    ],
+    tech: [],
   },
 ]

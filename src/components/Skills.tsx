@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
-import { Code, Film } from 'lucide-react'
+import { Code, Film, Users } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -9,7 +9,7 @@ import type { Tool } from '../data/skills'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const cardIcons = { code: Code, film: Film }
+const cardIcons = { code: Code, film: Film, users: Users }
 
 // Icons are drawn in pure black (light mode) or white (dark mode)
 function ToolIcon({ tool }: { tool: Tool }) {
@@ -212,10 +212,16 @@ export default function Skills() {
         </div>
 
         <div className="skill-cards grid gap-5 sm:grid-cols-2 lg:col-span-8">
-          {capabilities.map((c) => {
+          {capabilities.map((c, i) => {
             const Icon = cardIcons[c.icon]
+            // An odd last card spans the full row so the grid has no gap
+            const wide =
+              capabilities.length % 2 === 1 && i === capabilities.length - 1
             return (
-              <div key={c.number} className="skill-card">
+              <div
+                key={c.number}
+                className={`skill-card ${wide ? 'sm:col-span-2' : ''}`}
+              >
                 <Tilt>
                   <div className="flex items-start justify-between gap-4">
                     <p className="font-display text-7xl leading-none font-black">

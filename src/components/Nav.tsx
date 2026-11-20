@@ -8,6 +8,8 @@ import type { Theme } from '../hooks/useTheme'
 const links = [
   { id: 'work', label: 'Work' },
   { id: 'skills', label: 'What I can do' },
+  { id: 'certifications', label: 'Certifications' },
+   { id: 'hte', label: 'Internship' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -98,14 +100,23 @@ export default function Nav({ theme, onToggle }: Props) {
         aria-label="Main"
         className="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-line bg-bg/70 py-2 pr-2 pl-2 backdrop-blur-xl"
       >
-        <a
-          href="#home"
-          onClick={(e) => go(e, 'home')}
-          aria-label="Shane Van Retes, back to top"
-          className="grid size-10 place-items-center rounded-full bg-fg font-display text-xl font-black text-bg"
-        >
-          S
-        </a>
+       <a
+  href="#home"
+  onClick={(e) => go(e, 'home')}
+  aria-label="Shane Van Retes, back to top"
+  className="block size-10 overflow-hidden rounded-full border border-line"
+>
+  <img
+    src="/RETESLOGO.png"
+    alt=""
+    className="size-full object-cover dark:hidden"
+  />
+  <img
+    src="/RETESLOGODARK.png"
+    alt=""
+    className="hidden size-full object-cover dark:block"
+  />
+</a>
 
         <ul
           ref={listRef}

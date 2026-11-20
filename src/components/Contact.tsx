@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import {
   ArrowUp,
@@ -67,6 +67,25 @@ export default function Contact() {
     })
   }
 
+  // The page gets taller after load (images, fonts, other sections), which
+  // leaves scroll animations measured against the old height. Re-measure
+  // whenever the height changes so nothing stays hidden until a refresh.
+  useEffect(() => {
+    let timer = 0
+    const refresh = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150)
+    }
+    const observer = new ResizeObserver(refresh)
+    observer.observe(document.body)
+    window.addEventListener('load', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      observer.disconnect()
+      window.removeEventListener('load', refresh)
+    }
+  }, [])
+
   useGSAP(
     () => {
       if (reducedMotion()) return
@@ -91,6 +110,7 @@ export default function Contact() {
         duration: 0.8,
         stagger: 0.1,
         ease: 'power3.out',
+        clearProps: 'opacity,visibility,transform',
         scrollTrigger: {
           trigger: '.contact-title',
           start: 'top 60%',
@@ -145,7 +165,7 @@ export default function Contact() {
             <a
               href={contact.resume}
               download
-              className="contact-copy mt-8 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+              className="contact-copy mt-8 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg transition-colors hover:bg-fg/80"
             >
               Download resume
               <Download size={16} />

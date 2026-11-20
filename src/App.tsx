@@ -3,11 +3,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import WorkGallery from './components/WorkGallery'
+import HTE from './components/HTE'
 import Skills from './components/Skills'
 import About from './components/About'
 import Contact from './components/Contact'
 import { useTheme } from './hooks/useTheme'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import Certifications from './components/Certifications'
 
 export default function App() {
   const { theme, toggle } = useTheme()
@@ -24,6 +26,8 @@ export default function App() {
         <Hero />
         <WorkGallery />
         <Skills />
+        <Certifications />
+        <HTE />
         <About />
         <Contact />
       </main>

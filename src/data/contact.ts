@@ -16,7 +16,7 @@ export const contact = {
   tagline: 'Have a website, app or design in mind?',
   body: 'I’m open to web, mobile and design projects, and to affiliate partnerships.',
   // Put your resume in the public folder with this name, or delete this line to hide the button
-  resume: '/resume.png',
+  resume: '/RetesShaneVanResume.pdf',
   // The "Send me a message" button opens an email to this address
   email: 'retesshanevan@gmail.com',
   channels: [

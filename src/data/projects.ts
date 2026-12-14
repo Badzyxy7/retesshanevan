@@ -57,7 +57,7 @@ export const projects: Project[] = [
       'Professional business website for ALD Concrete Products showcasing their construction materials and services. Features include a comprehensive product catalog, company profile, service offerings, and customer inquiry system. Built with modern web technologies for optimal performance and user experience.',
     tech: ['Next.js', 'Tailwind CSS', 'Supabase'],
     image: '/projects/ald-concrete.png',
-    link: 'https://ald-concrete-products.vercel.app',
+    link: 'https://ald-concrete-products-eta.vercel.app',
   },
   {
     id: 'safecheck-mobile',

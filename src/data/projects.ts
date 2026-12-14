@@ -47,6 +47,7 @@ export const projects: Project[] = [
       'Comprehensive web-based equipment borrowing management system for Barangay Alabang featuring equipment tracking, request management, approval workflows, return processing, and cancellation handling. The system streamlines the borrowing process with an intuitive interface for both residents and administrators.',
     tech: ['PHP', 'Tailwind CSS', 'MySQL'],
     image: '/projects/eborrow.png',
+    link: 'https://eborrow-alabang.vercel.app',
   },
   {
     id: 'ald-concrete',

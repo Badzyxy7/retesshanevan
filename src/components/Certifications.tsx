@@ -96,7 +96,7 @@ export default function Certifications() {
                   width={1600}
                   height={1237}
                   loading="lazy"
-                  className="h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  className="aspect-[1600/1237] h-auto w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                 />
               </a>
 

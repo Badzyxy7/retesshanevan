@@ -9,7 +9,6 @@ const links = [
   { id: 'work', label: 'Work' },
   { id: 'skills', label: 'What I can do' },
   { id: 'certifications', label: 'Certifications' },
-   { id: 'hte', label: 'Internship' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]

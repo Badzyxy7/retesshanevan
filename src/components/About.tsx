@@ -1,11 +1,9 @@
 import { useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { GraduationCap, Layers, PenLine } from 'lucide-react'
+import { GraduationCap, Layers } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { about } from '../data/about'
-import Modal from './Modal'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -28,13 +26,6 @@ function Words({ text }: { text: string }) {
 export default function About() {
   const root = useRef<HTMLElement>(null)
   const [hasPhoto, setHasPhoto] = useState(true)
-  const [reflectionOpen, setReflectionOpen] = useState(false)
-  const reflectionBtn = useRef<HTMLButtonElement>(null)
-
-  const closeReflection = () => {
-    setReflectionOpen(false)
-    reflectionBtn.current?.focus()
-  }
 
   useGSAP(
     () => {
@@ -248,16 +239,6 @@ export default function About() {
             })}
           </div>
 
-          <button
-            ref={reflectionBtn}
-            type="button"
-            onClick={() => setReflectionOpen(true)}
-            aria-haspopup="dialog"
-            className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-fg px-5 py-2.5 text-sm font-medium transition-colors hover:bg-fg hover:text-bg"
-          >
-            <PenLine size={16} aria-hidden="true" />
-            {about.reflection.label}
-          </button>
         </div>
 
         {/* Photo column */}
@@ -346,28 +327,6 @@ export default function About() {
         </div>
       </div>
 
-      {reflectionOpen &&
-        createPortal(
-          <Modal labelledBy="reflection-title" onClose={closeReflection}>
-            <p className="modal-row text-xs text-muted">
-              {about.reflection.label}
-            </p>
-            <h3
-              id="reflection-title"
-              className="modal-row mt-3 pr-12 font-display text-3xl leading-tight font-black md:text-4xl"
-            >
-              {about.reflection.question}
-            </h3>
-            <div className="mt-8 space-y-5 leading-relaxed text-muted">
-              {about.reflection.paragraphs.map((p, i) => (
-                <p key={i} className="modal-row">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </Modal>,
-          document.body,
-        )}
     </section>
   )
 }

@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import WorkGallery from './components/WorkGallery'
-import HTE from './components/HTE'
 import Skills from './components/Skills'
 import About from './components/About'
 import Contact from './components/Contact'
@@ -27,7 +26,6 @@ export default function App() {
         <WorkGallery />
         <Skills />
         <Certifications />
-        <HTE />
         <About />
         <Contact />
       </main>
